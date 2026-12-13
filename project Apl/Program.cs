@@ -1,5 +1,7 @@
 
-namespace project_Apl
+using Ecommerce.Infrastructure;
+
+namespace Ecommerce.Apl
 {
     public class Program
     {
@@ -10,8 +12,12 @@ namespace project_Apl
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddInfrastructureService(builder.Configuration);
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            builder.Services.AddEndpointsApiExplorer();
+
+            builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
 
